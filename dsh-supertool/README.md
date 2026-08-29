@@ -1,4 +1,4 @@
-# dsh-genco · 生成协同万物 (Generative-Collaborates-Everything)
+# dsh-supertool · 生成协同万物 (Generative-Collaborates-Everything)
 
 > **生成是大脑，Super Tool 是万物。** 大模型只做规划，判别/小模型产出**可验证证据**，记忆累积状态，再让大脑继续规划。
 > 本目录是 **dsh-maclens 仓库**内的生成判别协同（GCD）模块：Super Tool 盘点 / 判别超工具 / 小模型精修 / 自动质检与 CI 门禁 / 行业案例。
