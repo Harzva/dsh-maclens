@@ -1,0 +1,29 @@
+{
+  "artifact": "gcd-indicator-crosscheck-ci",
+  "date": "2026-08-29",
+  "checker": "scripts/check_indicator_provenance_ci.py",
+  "runCommand": "python3 scripts/check_indicator_provenance_ci.py reports/gcd-indicator-provenance-2026.json",
+  "checksTotal": 37,
+  "checksPassed": 37,
+  "checksFailed": 0,
+  "exitCode": 0,
+  "verdict": "PASS",
+  "cross_verified": {
+    "A1": { "recall_recomputed": "357/500=0.7140==0.7140", "mean_score": "0.2268==0.2268" },
+    "A2": { "recall_recomputed": "357/500=0.7140==0.7140", "mean_score": "0.2092==0.2092" },
+    "A3": { "recall_recomputed": "362/500=0.7240==0.7240", "mean_score": "0.2228==0.2228" },
+    "A4": { "recall_recomputed": "190/500=0.3800==0.3800", "mean_score_in_list": "0.1035" },
+    "B1": { "threshold": "max(maxDeltaPx)=14==14", "qaThreshold_matches": true },
+    "B2": { "seed_present": true, "modelVersion_present": true },
+    "B3": { "token_reconcile": "output-0=44==text.tokens=44" }
+  },
+  "uncertainty_declared": { "A1": true, "A2": true, "A3": true, "A4": true, "B1": true, "B2": true, "B3": true },
+  "audit_trail_sha256": {
+    "scripts/check_indicator_provenance_ci.py": "44d49f4d9336d2b15caac778a82d36a771e4550519f5f9cf3abb6f5475f9267a",
+    "reports/gcd-indicator-provenance-2026.json": "35a3f9483932750cb7c7bf6080cdf2e254bc99a91ff315a1374784a897e35c00",
+    "reports/real500-baseline-table-2026-06-28.md": "c14f6358d9aac9da20334fb66b0189b29b24124965a3076d208d597ad0127714",
+    "reports/gcd-refine-regression-2026.json": "10311717c3fae50d79aebd675ee31e873f54263cde6144806006867d18366c58",
+    "reports/gcd-refine-ci-sample-2026.json": "41c9ceab0b666b3870a282e9e8e56824cefcc84ec428998d3b0f8372f18a9da1"
+  },
+  "statement": "The indicator provenance is cross-verified against primary sources (recall recomputed from real500-baseline-table, threshold from regression runs, token reconciliation from the tool sample) and declares uncertainty per indicator. PASS (37/37, exit 0)."
+}

@@ -1,0 +1,30 @@
+name: gcd-refine-ci
+
+on:
+  push:
+    paths:
+      - 'reports/gcd-refine-regression-2026.json'
+      - 'scripts/check_gcdrefine_ci.py'
+  pull_request:
+    paths:
+      - 'reports/gcd-refine-regression-2026.json'
+      - 'scripts/check_gcdrefine_ci.py'
+  workflow_dispatch:
+
+jobs:
+  gcd-refine-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate regression archive (QA contract: 14px / 2.1%w / 4.2%h, seed, modelVersion)
+        run: python3 scripts/check_gcdrefine_ci.py reports/gcd-refine-regression-2026.json
+
+      - name: Cross-check indicator provenance (source, methodology, uncertainty, primary-data recompute, audit trail)
+        run: python3 scripts/check_indicator_provenance_ci.py reports/gcd-indicator-provenance-2026.json

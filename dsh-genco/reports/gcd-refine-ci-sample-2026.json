@@ -1,0 +1,24 @@
+{
+  "refined": "{\"page\":1,\"x0\":283,\"y0\":823,\"x1\":941,\"y1\":1154,\"reason\":\"The provided box already tightly bounds the abstract text only; no correction needed.\"}",
+  "provider": "deepseek-official",
+  "model": "deepseek-v4-flash",
+  "durationMs": 1150,
+  "seed": "30398a14",
+  "seedSource": "deterministic-param-hash",
+  "modelVersion": "deepseek-v4-flash",
+  "modelVersionSource": "model-id",
+  "reasoning": { "sawReasoning": false, "deltaCount": 0, "chars": 0 },
+  "text": { "chars": 144, "deltaCount": 44, "tokens": 44 },
+  "tokens": { "input": 124, "output": 44, "cacheRead": 0 },
+  "qa": {
+    "threshold": { "px": 14, "pctW": 0.021, "pctH": 0.042 },
+    "inputBox": { "x0": 283, "y0": 823, "x1": 941, "y1": 1154 },
+    "refinedBox": { "x0": 283, "y0": 823, "x1": 941, "y1": 1154 },
+    "maxDeltaPx": 0,
+    "pctW": 0,
+    "pctH": 0,
+    "withinThreshold": true
+  },
+  "params": { "provider": "deepseek-official", "model": "deepseek-v4-flash", "maxTokens": 900, "reasoningEffort": "off" },
+  "paramsSource": { "provider": "resolved", "model": "resolved", "maxTokens": "explicit", "reasoningEffort": "default-off" }
+}

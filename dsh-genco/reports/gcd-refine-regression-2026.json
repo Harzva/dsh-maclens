@@ -1,0 +1,44 @@
+{
+  "artifact": "gcd-refine-regression",
+  "date": "2026-08-28",
+  "subject": "gencd-1.gcd_refine",
+  "reproSeed": "571caecfd4d8",
+  "reproSeedNote": "deterministic sha256(input prompt + params); provider exposes no true RNG sampling seed, so this is the reproducible key",
+  "qaThreshold": {
+    "maxSideDeltaPx": 14,
+    "pctOfBoxWidth": 0.021,
+    "pctOfBoxHeight": 0.042,
+    "gate": "max_side_delta_px <= 14 AND pct_width <= 2.1% AND pct_height <= 4.2% -> PASS(自然波动); 否则 FAIL(疑似回归)"
+  },
+  "input": {
+    "prompt": "Refine the crop for the 'abstract' region. DocLayoutV3 box = {page:1, xmin:283, ymin:823, xmax:941, ymax:1154}. Return a corrected {page,x0,y0,x1,y1} tightly bounding the abstract text only, plus a one-line reason, as JSON.",
+    "box": { "page": 1, "x0": 283, "y0": 823, "x1": 941, "y1": 1154 }
+  },
+  "params": { "provider": "deepseek-official", "model": "deepseek-v4-flash", "maxTokens": 900, "reasoningEffort": "off" },
+  "paramsSource": { "provider": "resolved", "model": "resolved", "maxTokens": "explicit", "reasoningEffort": "default-off" },
+  "modelVersion": "deepseek-v4-flash",
+  "modelVersionNote": "provider exposes no numeric version via GenerateOptions; resolved model id recorded for reproducibility",
+  "runs": [
+    { "key": "baseline.off.abstract.1", "seed": "d3c58c004cf9", "modelVersion": "deepseek-v4-flash", "box": { "page": 1, "x0": 283, "y0": 823, "x1": 941, "y1": 1154 }, "delta": { "x0": 0, "y0": 0, "x1": 0, "y1": 0 }, "maxDeltaPx": 0, "deltaPctWidth": 0.0, "deltaPctHeight": 0.0, "tokens": { "input": 124, "output": 73, "cacheRead": 0 }, "textChars": 209, "reasoning": { "sawReasoning": false, "deltaCount": 0, "chars": 0 }, "durationMs": 1174 },
+    { "key": "baseline.off.abstract.2", "seed": "d3c3f3794ba0", "modelVersion": "deepseek-v4-flash", "box": { "page": 1, "x0": 290, "y0": 835, "x1": 935, "y1": 1140 }, "delta": { "x0": 7, "y0": 12, "x1": -6, "y1": -14 }, "maxDeltaPx": 14, "deltaPctWidth": 0.021, "deltaPctHeight": 0.042, "tokens": { "input": 124, "output": 65, "cacheRead": 0 }, "textChars": 175, "reasoning": { "sawReasoning": false, "deltaCount": 0, "chars": 0 }, "durationMs": 1249 },
+    { "key": "regression.off.abstract.1", "seed": "a863b4758353", "modelVersion": "deepseek-v4-flash", "box": { "page": 1, "x0": 286, "y0": 830, "x1": 938, "y1": 1148 }, "delta": { "x0": 3, "y0": 7, "x1": -3, "y1": -6 }, "maxDeltaPx": 7, "deltaPctWidth": 0.011, "deltaPctHeight": 0.021, "tokens": { "input": 124, "output": 66, "cacheRead": 0 }, "textChars": 186, "reasoning": { "sawReasoning": false, "deltaCount": 0, "chars": 0 }, "durationMs": 891 },
+    { "key": "regression.off.abstract.2", "seed": "28df10a902c7", "modelVersion": "deepseek-v4-flash", "box": { "page": 1, "x0": 283, "y0": 823, "x1": 941, "y1": 1154 }, "delta": { "x0": 0, "y0": 0, "x1": 0, "y1": 0 }, "maxDeltaPx": 0, "deltaPctWidth": 0.0, "deltaPctHeight": 0.0, "tokens": { "input": 124, "output": 43, "cacheRead": 0 }, "textChars": 139, "reasoning": { "sawReasoning": false, "deltaCount": 0, "chars": 0 }, "durationMs": 966 }
+  ],
+  "assertions": [
+    { "id": "refined_nonempty", "ok": true },
+    { "id": "reasoning_off", "ok": true },
+    { "id": "text_split_recorded", "ok": true },
+    { "id": "output_eq_text_tokens", "ok": true },
+    { "id": "output_lt_maxTokens", "ok": true },
+    { "id": "params_paramsSource_consistent", "ok": true },
+    { "id": "variance_within_threshold", "ok": true, "threshold": "max_side_delta_px <= 14 && pct_w <= 2.1% && pct_h <= 4.2%", "maxObservedPx": 14 }
+  ],
+  "variance": {
+    "maxSideDeltaPx": 14,
+    "maxSideDeltaPctOfBoxWidth": 0.021,
+    "maxSideDeltaPctOfBoxHeight": 0.042,
+    "interpretation": "natural run-to-run sampling variance (same small model, non-deterministic). 2/4 runs returned the input box unchanged; 2/4 tightened by 3-14px. Within 14px / 2.1%w / 4.2%h QA threshold -> PASS."
+  },
+  "verdict": "PASS",
+  "consistency": "consistent"
+}

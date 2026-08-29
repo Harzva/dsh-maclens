@@ -1,0 +1,39 @@
+{
+  "artifact": "gcd-indicator-provenance",
+  "date": "2026-08-28",
+  "note": "Data source + measurement methodology + uncertainty per benchmark indicator, for external-promotion evidence-gating.",
+  "groups": {
+    "A_pdfcrop_paper_baselines": {
+      "dataSources": [
+        "splits/verified-500.jsonl (500 verified figure/table targets)",
+        "gt/items.verified-bboxes.jsonl (1086 rows; verified-500 subset = 500 verified bbox, 0 heuristic)",
+        "reports/real500-baseline-table-2026-06-28.md",
+        "reports/research-evaluation-plan.md §Evaluation Metrics"
+      ],
+      "methodology": "target_recall = crop-returned items / 500. mean_score = 0.30*bbox_iou + 0.20*gt_containment + 0.15*prediction_purity + 0.10*page_accuracy + 0.10*edge_safety + 0.10*content_recall + 0.05*mobile_readability. Hard caps: wrong page 0.20, missing 0, containment<0.70 0.50, figure-missing 0.65, table-missing 0.55, prose purity<0.35 0.60. All zero-token local methods.",
+      "indicators": [
+        { "id": "A1", "name": "doclayout-v3-local", "value": { "target_recall": 0.714, "mean_score": 0.2268, "predictions": 357, "missing": 143, "duration_ms": 217366, "tokens": 0 }, "source": "real500-baseline-table-2026-06-28.md row real500-doclayout-v3-local-p20", "uncertainty": "n=500/22 papers; GT=LaTeX marker|human verified, 0 heuristic; mean_score is composite (content/mobile semantic proxies, not OCR/human validated); not submission-ready (real VLM row blocked)" },
+        { "id": "A2", "name": "mineru-layout-v1", "value": { "target_recall": 0.714, "mean_score": 0.2092, "predictions": 357, "missing": 143, "duration_ms": 965217, "tokens": 0 }, "source": "real500-baseline-table-2026-06-28.md row real500-mineru-layout-v1-p20", "uncertainty": "same as A1; highest cost (965s); table_text_recall/mobile_readability not paper-main" },
+        { "id": "A3", "name": "disc-gen-collab-v1", "value": { "target_recall": 0.724, "mean_score": 0.2228, "predictions": 362, "missing": 138, "duration_ms": 93386, "tokens": 0 }, "source": "real500-baseline-table-2026-06-28.md row real500-disc-gen-collab-v1-reuse-p20", "uncertainty": "duration excludes upstream detector cost (DocLayoutV3 217366 + MinerU 965217ms); 0-token heuristic reranker; claim=recall improves over standalone, NOT dominance over DocLayoutV3 mean_score" },
+        { "id": "A4", "name": "caption-anchor-v1 | layout-geometry-v1 | source-aware-v1", "value": { "target_recall": 0.38, "mean_score": [0.1035, 0.1642, 0.1035], "predictions": 190, "missing": 310, "tokens": 0 }, "source": "real500-baseline-table-2026-06-28.md rows L15-17", "uncertainty": "high miss (310/500); lower-bound/reference only" }
+      ]
+    },
+    "B_gcd_refine_qa": {
+      "dataSources": [
+        "reports/gcd-refine-regression-2026.json (+ gcd-refine-ci-sample-2026.json)",
+        "scripts/check_gcdrefine_ci.py",
+        "plugin gencd-1/pkg-10 gcd_refine",
+        "reports/gcd-refine-ci-runlog-2026.{md,json}",
+        "sample: rendered_pages/1706.03762/page-001.png 'abstract' region, input box {283,823,941,1154}"
+      ],
+      "methodology": "gcd_refine(reasoningEffort=off, maxTokens=900) via llm.stream; reasoning vs text-split from text-delta/reasoning-delta/usage chunks; text.tokens = output - reasoningTokens; seed = FNV-hash(prompt+params); qa.variance = max side delta between inputBox and refinedBox.",
+      "indicators": [
+        { "id": "B1", "name": "variance_within_threshold", "value": { "max_side_delta_px": 14, "pct_w": 0.021, "pct_h": 0.042, "gate": "maxΔ<=14 && pct_w<=2.1% && pct_h<=4.2% -> PASS" }, "source": "gcd-refine-regression-2026.json#qaThreshold + check_gcdrefine_ci.py + gcd_refine#qa", "uncertainty": "n=4, single page/region, empirical cap (=max observed 14px), NOT a statistical CI; refinedBox has no GT crop comparison; non-deterministic small model" },
+        { "id": "B2", "name": "seed / modelVersion / paramsSource", "value": { "seed": "30398a14", "modelVersion": "deepseek-v4-flash", "paramsSource": { "provider": "resolved", "model": "resolved", "maxTokens": "explicit", "reasoningEffort": "default-off" } }, "source": "gcd_refine output + gcd-refine-ci-sample-2026.json", "uncertainty": "provider exposes no true RNG seed -> seed is a reproducibility key, NOT sampling determinism; modelVersion is model id (no numeric version); resolved via listProviders/listModels (runtime config)" },
+        { "id": "B3", "name": "reasoning vs text token split", "value": { "reasoning": { "sawReasoning": false, "deltaCount": 0, "chars": 0 }, "text": { "chars": 144, "deltaCount": 44, "tokens": 44 }, "tokens": { "input": 124, "output": 44, "cacheRead": 0 } }, "source": "gcd_refine output (llm.stream chunks)", "uncertainty": "token counts provider/tokenizer/context dependent; reasoningTokens present only if provider reports; off-suppression of reasoning is provider behavior (not cross-provider guaranteed)" }
+      ]
+    }
+  },
+  "verdict": "provenance-annotated",
+  "gate_for_external_promotion": "values outside this file must not be claimed externally"
+}

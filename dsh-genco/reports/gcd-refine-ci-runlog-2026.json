@@ -1,0 +1,21 @@
+{
+  "artifact": "gcd-refine-ci-runlog",
+  "date": "2026-08-29",
+  "runCommand": "python3 scripts/check_gcdrefine_ci.py reports/gcd-refine-regression-2026.json ; python3 scripts/check_gcdrefine_ci.py reports/gcd-refine-ci-sample-2026.json",
+  "results": [
+    { "phase": "a.regression_archive", "verdict": "PASS", "exitCode": 0, "assertions": ["qaThreshold", "reproSeed", "modelVersion", "refined_nonempty", "reasoning_off", "text_split", "output_eq_text_tokens", "output_lt_maxTokens", "params_source", "variance_within_threshold", "runs(n=4)"] },
+    { "phase": "b.tool_sample_record", "verdict": "PASS", "exitCode": 0, "assertions": ["refined_nonempty", "seed", "modelVersion", "reasoning_off", "text_split", "output_eq_text_tokens(44)", "output_lt_maxTokens(44<900)", "params", "paramsSource", "variance_within_threshold(maxDelta=0<=14)"] }
+  ],
+  "exitCodes": { "archive": 0, "sample": 0 },
+  "verdict": "PASS",
+  "reproducibility": {
+    "statement": "Given the checksummed inputs below, re-running the CI check reproduces RESULT: PASS (exit 0). The 14px / 2.1%w / 4.2%h threshold, seed, and modelVersion assertions are enforced in code (check_gcdrefine_ci.py) and in gcd_refine (gencd-1/pkg-10).",
+    "checksums": {
+      "scripts/check_gcdrefine_ci.py": "e40b2e5c4c4b694adec9fdeaefb34e24b95f2f55864f3e2ccff205343325ee97",
+      "reports/gcd-refine-regression-2026.json": "10311717c3fae50d79aebd675ee31e873f54263cde6144806006867d18366c58",
+      "reports/gcd-refine-ci-sample-2026.json": "41c9ceab0b666b3870a282e9e8e56824cefcc84ec428998d3b0f8372f18a9da1",
+      ".github/workflows/gcd-refine-ci.yml": "f1ce042bfbcd399901cb6a3dffe1c1ad63ae631c7c4ad2c3cf7ede4ce54485fd",
+      "reports/gcd-refine-ci-runlog-2026.md": "00aa05cc8a6a5f6f5d8776baa9b4a0c3eba93ad982cd633bf787a241456fd02c"
+    }
+  }
+}

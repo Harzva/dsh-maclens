@@ -1,0 +1,22 @@
+{
+  "artifact": "gcd-supertool-inventory",
+  "date": "2026-08-29",
+  "note": "Annotated Super Tool inventory for 生成协同万物. status=measured (run this session) | inferred (registered but not run). external=true => allowed as external promotion baseline. Only 4 maclens items are external baseline.",
+  "external_baseline": ["maclens_ocr", "maclens_classify", "maclens_document", "maclens_describe"],
+  "supertools": [
+    { "id": "maclens_ocr", "family": "maclens", "type": "判别模型(本地 Vision)", "status": "measured", "external": true, "access": "gcd_detect backend=maclens_ocr", "what": "OCR 文字+置信度+bbox (zh-Hans+30语, 离线/无key/Neural Engine)" },
+    { "id": "maclens_classify", "family": "maclens", "type": "判别模型(本地 Vision)", "status": "measured", "external": true, "access": "gcd_detect backend=maclens_classify", "what": "图片类型 document/printed_page/screenshot/chart/diagram" },
+    { "id": "maclens_document", "family": "maclens", "type": "判别模型(本地 Vision)", "status": "measured", "external": true, "access": "gcd_detect backend=maclens_document", "what": "页面 OCR + 左右栏版面" },
+    { "id": "maclens_describe", "family": "maclens", "type": "判别模型(本地 Vision)", "status": "measured", "external": true, "access": "gcd_detect backend=maclens_describe", "what": "一次全给 OCR+classify+faces+layout" },
+    { "id": "maclens_faces", "family": "maclens", "type": "判别模型(本地 Vision)", "status": "measured", "external": false, "access": "gcd_detect backend=maclens_faces", "what": "人脸检测(框+计数) —— 内部辅助, 不入对外基线" },
+    { "id": "doclayout", "family": "doclayout", "type": "判别模型(DocLayout-YOLO/PP-DocLayoutV3)", "status": "measured", "external": false, "access": "gcd_detect backend=doclayout", "what": "版面 bbox: 图/表/公式/标题/摘要/脚注+score; CPU/离线(模型缓存127M), infer≈1.7s+加载" },
+    { "id": "gcd_discern", "family": "text-discriminator", "type": "判别(文本)", "status": "measured", "external": false, "access": "gcd_discern kind=classify|extract|measure", "what": "文本分类/抽取/度量; 默认确定性占位, 可 gcd.evidence.registerBackend 接真模型(mobile/OCR等)" },
+    { "id": "gcd_refine", "family": "small-model", "type": "小生成模型(llm.stream)", "status": "measured", "external": false, "access": "gcd_refine", "what": "低置信 crop 精修; deepseek-v4-flash@reasoningEffort=off, ≈1.2s, token 124/44, 记 seed/modelVersion/qa 阈值" }
+  ],
+  "brain": { "model": "deepseek-v4-flash", "role": "生成方·语义规划器", "note": "属于大脑(生成方), 非 Super Tool; 协同对象" },
+  "not_wired_yet_repo": [
+    { "id": "mineru-layout", "what": "MinerU 版面解析 (repo: mineru_latest.sh)", "status": "in_repo_not_wired" },
+    { "id": "latex-marker", "what": "LaTeX marker 仪器化 GT (repo: compile_with_markers.py)", "status": "in_repo_not_wired" },
+    { "id": "caption-geometry-source", "what": "caption/geometry/source-aware 候选生成 (repo baselines)", "status": "in_repo_not_wired" }
+  ]
+}
