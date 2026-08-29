@@ -5,7 +5,8 @@
 # Usage: bash pr/01-create-pr.sh
 set -euo pipefail
 
-TOKEN="${GITHUB_TOKEN:-GITHUB_TOKEN}"
+TOKEN="${GITHUB_TOKEN:-}"
+: "${GITHUB_TOKEN:?GITHUB_TOKEN env required (revoke old PAT, set new one)}"
 REPO="awesome-dsh-plugin/awesome-dsh-plugin"
 HEAD="Harzva:add-dsh-maclens"
 BASE="main"
